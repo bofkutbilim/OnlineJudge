@@ -78,14 +78,12 @@ export function ArchivePage() {
   }
 
   return (
-    <div className="page-grid">
+    <div className="filter-layout">
       <section className="panel">
-        <div className="page-heading">
-          <h1>Архив задач</h1>
-          {isAdmin && <button type="button" className="secondary" onClick={() => setAdding(true)}>+ Добавить задачу</button>}
-        </div>
+        <h1 className="page-heading">Архив задач</h1>
         <ResourceState resource={problems} />
         {problems.data && <ProblemTable problems={problems.data} onRemove={isAdmin ? removeProblem : undefined} />}
+        {isAdmin && <button type="button" className="panel-add" onClick={() => setAdding(true)}>Добавить задачу</button>}
       </section>
       <aside className="stack"><ArchiveFilter onSearch={search} /><TopSolvers /></aside>
       {isAdmin && adding && (

@@ -17,7 +17,7 @@ export function ProblemTable({ problems, onRemove }) {
           <tr>
             <th scope="col">№</th><th scope="col">Название</th><th scope="col">Темы</th>
             <th scope="col">Сложность</th><th scope="col">Решили</th>
-            {onRemove && <th scope="col" aria-label="Действия" />}
+            {onRemove && <th scope="col" className="action-cell">Действия</th>}
           </tr>
         </thead>
         <tbody>

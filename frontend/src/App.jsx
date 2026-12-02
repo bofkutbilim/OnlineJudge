@@ -59,6 +59,8 @@ function Header({ route }) {
                 ? route.path === href ? 'page' : 'location'
                 : undefined}>{label}</a>
             ))}
+            <span className="nav-placeholder" aria-disabled="true">Соревнования</span>
+            <span className="nav-placeholder" aria-disabled="true">Курсы</span>
           </nav>
           <div className="session-nav">
             {session.loading ? <span role="status">Загрузка…</span> : session.user ? (

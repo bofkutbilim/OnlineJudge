@@ -32,6 +32,20 @@ export function EditorAccess({ ownerId, children }) {
   </section>
 }
 
+export function FilterPreview({ title, children }) {
+  const heading = useId()
+  return (
+    <aside className="panel" aria-labelledby={heading}>
+      <h2 id={heading}>{title}</h2>
+      <p className="filter-note">Фильтры пока недоступны.</p>
+      <fieldset className="form-fields form-stack" aria-labelledby={heading} disabled>
+        {children}
+        <button type="button">Применить</button>
+      </fieldset>
+    </aside>
+  )
+}
+
 export function ResourceState({ resource }) {
   if (resource.loading) return <p className="loading" role="status">Загрузка…</p>
   if (resource.error) {

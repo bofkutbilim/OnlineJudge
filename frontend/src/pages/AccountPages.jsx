@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, loginAndOpenArchive, pageId, useResource, useSession } from '../api.js'
-import { ResourceState } from '../components.jsx'
+import { FilterPreview, ResourceState } from '../components.jsx'
 import './account/profile.css'
 
 function AuthenticationForm({ register = false }) {
@@ -92,11 +92,26 @@ function AffiliationLink({ kind, id, title }) {
 }
 
 export function RanklistPage() {
+  return (
+    <div className="stack">
+      <div className="filter-layout">
+        <FilterPreview title="Фильтр рейтинга">
+          <label className="field">Никнейм<input type="search" placeholder="Никнейм участника" /></label>
+          <label className="field">Страна<select><option>Все страны</option></select></label>
+          <label className="field">Организация<select><option>Все организации</option></select></label>
+        </FilterPreview>
+        <RankingResults />
+      </div>
+    </div>
+  )
+}
+
+function RankingResults() {
   const { user: viewer, isAdmin } = useSession()
   const ranking = useResource('user/get')
   return (
-    <section className="panel">
-      <h1 className="page-heading">Рейтинг участников</h1>
+    <div className="panel">
+      <h1>Рейтинг участников</h1>
       <ResourceState resource={ranking} />
       {ranking.data && (
         <div className="table-wrap">
@@ -121,9 +136,10 @@ export function RanklistPage() {
                   <td><AffiliationLink kind="organization" id={user.organizationId} title={user.organization} /></td>
                   <td>{user.solved}</td>
                   <td>{user.submitted}</td>
-                  {viewer && <td>
-                    {(isAdmin || viewer.userId === user.id) && <a href={`/users/edit.html?id=${user.id}`} aria-label={`Редактировать профиль ${user.nickName}`}>
-                      Изменить
+                  {viewer && <td className="action-cell">
+                    {(isAdmin || viewer.userId === user.id) && <a className="icon-button" href={`/users/edit.html?id=${user.id}`}
+                      aria-label={`Редактировать профиль ${user.nickName}`} title="Редактировать профиль">
+                      ✎
                     </a>}
                   </td>}
                 </tr>
@@ -133,7 +149,7 @@ export function RanklistPage() {
           </table>
         </div>
       )}
-    </section>
+    </div>
   )
 }
 

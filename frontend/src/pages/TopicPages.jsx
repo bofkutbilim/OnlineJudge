@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { api, pageId, useResource, useSession } from '../api.js'
-import { ResourceState } from '../components.jsx'
+import { FilterPreview, ResourceState } from '../components.jsx'
 import { ActionForm, RemoveButton } from '../forms.jsx'
 import { ProblemTable } from './judge/ProblemTable.jsx'
 import { StatementText } from './judge/StatementText.jsx'
@@ -18,11 +18,11 @@ function TopicGroup({ group, index, reload, isAdmin }) {
     reload()
   }
   return (
-    <section className="panel topic-group">
+    <section className="topic-group">
       <div className="topic-group-heading">
         <h2>{index + 1}. {group.title}</h2>
         {isAdmin && <div className="actions">
-          <a className="button secondary" href={`/maintopics/addtopic.html?id=${group.id}`}>Добавить подтему</a>
+          <a className="button secondary" href={`/maintopics/addtopic.html?id=${group.id}`}>+ Добавить подтему</a>
           <a className="icon-button" href={`/maintopics/edit.html?id=${group.id}`} aria-label={`Изменить тему «${group.title}»`} title="Изменить тему">✎</a>
           <RemoveButton label={`Удалить тему «${group.title}»`} question={`Удалить тему «${group.title}»?`}
             onRemove={() => remove(`maintopic/delete${group.id}`)} />
@@ -35,7 +35,7 @@ function TopicGroup({ group, index, reload, isAdmin }) {
               <tr>
                 <th scope="col">№</th><th scope="col">Название</th>
                 <th scope="col">Undefined</th><th scope="col">Easy</th><th scope="col">Medium</th><th scope="col">Hard</th>
-                {isAdmin && <th scope="col">Действия</th>}
+                {isAdmin && <th scope="col" className="action-cell">Действия</th>}
               </tr>
             </thead>
             <tbody>
@@ -76,13 +76,23 @@ export function TopicsPage() {
 
   return (
     <div className="stack">
-      <div className="page-heading">
-        <h1>Темы</h1>
-        {isAdmin && <button type="button" className="button" onClick={() => setCreating(true)}>Добавить тему</button>}
+      <div className="filter-layout">
+        <FilterPreview title="Фильтр тем">
+          <label className="field">Название<input type="search" placeholder="Тема или подтема" /></label>
+          <label className="field">Сложность задач
+            <select>
+              <option>Любая</option><option>Easy</option><option>Medium</option><option>Hard</option>
+            </select>
+          </label>
+        </FilterPreview>
+        <section className="panel stack">
+          <h1>Темы</h1>
+          <ResourceState resource={groups} />
+          {groups.data?.length === 0 && <p className="empty">Тем пока нет.</p>}
+          {groups.data?.map((group, index) => <TopicGroup key={group.id} group={group} index={index} reload={groups.reload} isAdmin={isAdmin} />)}
+          {isAdmin && <button type="button" className="panel-add" onClick={() => setCreating(true)}>Добавить тему</button>}
+        </section>
       </div>
-      <ResourceState resource={groups} />
-      {groups.data?.length === 0 && <p className="panel empty">Тем пока нет.</p>}
-      {groups.data?.map((group, index) => <TopicGroup key={group.id} group={group} index={index} reload={groups.reload} isAdmin={isAdmin} />)}
       {isAdmin && creating && (
         <ActionForm dialogTitle="Добавить тему" onClose={() => setCreating(false)} onSave={addTopic} label="Добавить">
           <label className="field">Название темы<input name="title" required /></label>

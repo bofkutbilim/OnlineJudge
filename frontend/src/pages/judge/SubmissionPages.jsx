@@ -60,7 +60,7 @@ export function SubmissionsPage() {
   }
 
   return (
-    <div className="page-grid">
+    <div className="filter-layout">
       <section className="panel">
         <div className="page-heading"><h1>Все посылки</h1></div>
         <ResourceState resource={submissions} />

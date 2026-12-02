@@ -74,7 +74,7 @@ export function ProblemPage() {
           {section.sectionName && <h2>{section.sectionName}</h2>}
           <StatementText text={section.sectionText} />
         </section>)}
-        {isAdmin && <button type="button" className="secondary" onClick={() => setAdding(true)}>+ Добавить секцию</button>}
+        {isAdmin && <button type="button" className="panel-add" onClick={() => setAdding(true)}>Добавить секцию</button>}
       </article>
       <aside className="stack">
         <section className="panel">
